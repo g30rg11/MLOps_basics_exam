@@ -14,16 +14,16 @@ stages:
       size: 61194
     - path: pyproject.toml
       hash: md5
-      md5: 4a91debd61c785930d65607a9b278233
-      size: 428
+      md5: b2fa3d67d84e21bd48b7acb6824d51ce
+      size: 705
     - path: src/train.py
       hash: md5
       md5: de4be6ec22f86476ead0e1e2605fd146
       size: 6356
     - path: uv.lock
       hash: md5
-      md5: 54bbe76063d1f3c5d9995fee5f153f0e
-      size: 777802
+      md5: f0f79b60935c4908eb6462d556cd701c
+      size: 839026
     params:
       params.yaml:
         train.max_depth: 5

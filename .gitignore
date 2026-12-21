@@ -1,7 +1,12 @@
 .venv/
+.uv-cache/
+.pytest_cache/
+/.coverage
+/.coverage.*
 .ruff_cache/
 __pycache__/
 *.py[cod]
+/titanic/*.csv
 /submission.csv
 mlflow.db
 mlflow.db-*
