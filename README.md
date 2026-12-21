@@ -23,3 +23,9 @@ uv run --locked pytest
 
 Once the environment is synced, the tests can also run with `--offline`.
 All tests use synthetic passenger data.
+
+Measure line coverage, including the CLI process started by the end-to-end test:
+
+```powershell
+uv run --locked pytest --cov=src --cov-report=term-missing
+```
