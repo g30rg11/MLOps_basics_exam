@@ -3,3 +3,7 @@
 __pycache__/
 *.py[cod]
 /submission.csv
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
