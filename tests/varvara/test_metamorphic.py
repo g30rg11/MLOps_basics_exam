@@ -28,6 +28,4 @@ def test_irrelevant_column_does_not_change_predictions():
     modified = test.assign(UnusedNote="irrelevant")
     _, _, X_modified = prepare_data(raw, modified)
 
-    np.testing.assert_array_equal(
-        model.predict(X_modified), model.predict(X_test)
-    )
+    np.testing.assert_array_equal(model.predict(X_modified), model.predict(X_test))

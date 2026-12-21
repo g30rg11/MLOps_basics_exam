@@ -10,7 +10,11 @@ def test_preprocessing_selects_only_expected_features():
     X, y, X_test = prepare_data(raw, raw.drop(columns="Survived"))
 
     assert set(X.columns) == {
-        "Pclass", "SibSp", "Parch", "Sex_female", "Sex_male",
+        "Pclass",
+        "SibSp",
+        "Parch",
+        "Sex_female",
+        "Sex_male",
     }
     assert len(X) == len(raw)
     assert list(X_test.columns) == list(X.columns)
@@ -21,12 +25,14 @@ def test_sex_is_encoded_correctly():
     raw = sample_passengers()
     X, _, _ = prepare_data(raw, raw.drop(columns="Survived"))
 
-    assert X["Sex_female"].astype(int).tolist() == (
-        raw["Sex"] == "female"
-    ).astype(int).tolist()
-    assert X["Sex_male"].astype(int).tolist() == (
-        raw["Sex"] == "male"
-    ).astype(int).tolist()
+    assert (
+        X["Sex_female"].astype(int).tolist()
+        == (raw["Sex"] == "female").astype(int).tolist()
+    )
+    assert (
+        X["Sex_male"].astype(int).tolist()
+        == (raw["Sex"] == "male").astype(int).tolist()
+    )
 
 
 def test_preprocessing_does_not_modify_input():
