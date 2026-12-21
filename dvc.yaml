@@ -1,0 +1,32 @@
+stages:
+  train_titanic:
+    cmd: >-
+      uv run python src/train.py
+      --n-estimators ${train.n_estimators}
+      --max-depth ${train.max_depth}
+      --random-state ${train.random_state}
+      --test-size ${train.test_size}
+      --split-random-state ${train.split_random_state}
+      --track
+
+    deps:
+      - src/train.py
+      - data/train.csv
+      - data/test.csv
+      - pyproject.toml
+      - uv.lock
+
+    params:
+      - train.n_estimators
+      - train.max_depth
+      - train.random_state
+      - train.test_size
+      - train.split_random_state
+
+    outs:
+      - submission.csv:
+          cache: false
+
+    metrics:
+      - metrics.json:
+          cache: false

@@ -8,3 +8,7 @@ __pycache__/
 *.py[cod]
 /titanic/*.csv
 /submission.csv
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
