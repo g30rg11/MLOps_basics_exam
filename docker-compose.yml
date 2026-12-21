@@ -19,5 +19,30 @@ services:
       PROFILE_REPEATS: ${PROFILE_REPEATS:-5}
     volumes:
       - ./data:/app/data:ro
-      - ./output:/app/output       
+      - ./output:/app/output
+    restart: "no"
+
+  onnx-export:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.onnx-export
+    image: titanic-onnx-export:latest
+    profiles: ["onnx"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    restart: "no"
+
+  onnx-predict:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.onnx-predict
+    image: titanic-onnx-predict:latest
+    profiles: ["onnx"]
+    depends_on:
+      onnx-export:
+        condition: service_completed_successfully
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
     restart: "no"
