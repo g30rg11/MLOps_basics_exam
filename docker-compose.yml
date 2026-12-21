@@ -1,0 +1,23 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    image: titanic-train:latest
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    restart: "no"
+
+  profile:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.profile
+    image: titanic-profile:latest
+    profiles: ["profiling"]        
+    environment:
+      PROFILE_REPEATS: ${PROFILE_REPEATS:-5}
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output       
+    restart: "no"
