@@ -9,7 +9,7 @@ def test_permuting_passengers_only_permutes_predictions():
     raw = sample_passengers()
     test = raw.drop(columns="Survived")
     X, y, X_test = prepare_data(raw, test)
-    model = train_model(X, y)
+    model = train_model(X, y, model_params={"random_state": 1})
     expected = model.predict(X_test)
 
     order = np.random.default_rng(17).permutation(len(test))
@@ -24,7 +24,7 @@ def test_irrelevant_column_does_not_change_predictions():
     raw = sample_passengers()
     test = raw.drop(columns="Survived")
     X, y, X_test = prepare_data(raw, test)
-    model = train_model(X, y)
+    model = train_model(X, y, model_params={"random_state": 1})
     modified = test.assign(UnusedNote="irrelevant")
     _, _, X_modified = prepare_data(raw, modified)
 
