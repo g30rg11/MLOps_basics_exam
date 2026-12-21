@@ -2,7 +2,7 @@ schema: '2.0'
 stages:
   train_titanic:
     cmd: uv run python src/train.py --n-estimators 100 --max-depth 5 
-      --random-state 1 --test-size 0.2 --split-random-state 42
+      --random-state 1 --test-size 0.2 --split-random-state 42 --track
     deps:
     - path: data/test.csv
       hash: md5
@@ -18,8 +18,8 @@ stages:
       size: 428
     - path: src/train.py
       hash: md5
-      md5: 34d6a393ccf5de4506579c84458a9067
-      size: 4732
+      md5: de4be6ec22f86476ead0e1e2605fd146
+      size: 6356
     - path: uv.lock
       hash: md5
       md5: 54bbe76063d1f3c5d9995fee5f153f0e
@@ -34,8 +34,8 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: c878d5d5670c7366af8a7d225bca9447
-      size: 151
+      md5: c09349d8bb7b95bcc0346f633127399a
+      size: 153
     - path: submission.csv
       hash: md5
       md5: 2250876f5edf2ef78701dc01c2ca9441
