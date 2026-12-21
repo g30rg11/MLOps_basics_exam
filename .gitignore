@@ -1,2 +1,7 @@
 .venv/
 .ruff_cache/
+__pycache__/
+*.py[cod]
+/data/train.csv
+/data/test.csv
+/submission.csv
