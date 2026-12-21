@@ -28,11 +28,10 @@ def test_valid_passengers_preserve_rows_and_one_hot_encoding(rows):
     assert len(X_test) == len(test)
     assert list(X_test.columns) == list(X.columns)
     assert np.isfinite(X_test.to_numpy(dtype=float)).all()
+    assert (X_test[["Sex_female", "Sex_male"]].astype(int).sum(axis=1) == 1).all()
     assert (
-        X_test[["Sex_female", "Sex_male"]].astype(int).sum(axis=1) == 1
-    ).all()
-    assert X_test["Sex_female"].astype(int).tolist() == (
-        test["Sex"] == "female"
-    ).astype(int).tolist()
+        X_test["Sex_female"].astype(int).tolist()
+        == (test["Sex"] == "female").astype(int).tolist()
+    )
     for column in ["Pclass", "SibSp", "Parch"]:
         assert X_test[column].tolist() == test[column].tolist()
